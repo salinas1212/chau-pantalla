@@ -1,0 +1,4 @@
+const V='cp-37dae93c',A=['./','manifest.json','datos.json','fuente.woff2','icono-192.png','icono-512.png'];
+oninstall=e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A)).then(()=>skipWaiting()));
+onactivate=e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cp-')&&x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim()));
+onfetch=e=>{if(e.request.method=='GET')e.respondWith(fetch(e.request).then(r=>{if(r.ok&&r.type=='basic'){const q=r.clone();e.waitUntil(caches.open(V).then(c=>c.put(e.request,q)))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||Response.error())))};
